@@ -8,3 +8,7 @@ $RECYCLE.BIN/
 # Editor Settings
 .vscode/
 .idea/
+
+# Python
+__pycache__/
+*.pyc
