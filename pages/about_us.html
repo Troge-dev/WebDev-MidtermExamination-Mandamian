@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>InstaFace - About Us</title>
 	<link rel="stylesheet" href="../src/css/about_us.css">
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 	<script src="../src/js/main.js" defer></script>
 </head>
 
@@ -13,19 +14,19 @@
 	<!-- Header -->
 	<header>
 		<div class="nav-brand">
-			<a href="../index.html">
+			<a href="feed.html">
 				<img src="../assets/img/InstaFace_logo.png" alt="InstaFace Logo">
 				<span>InstaFace</span>
 			</a>
 		</div>
 		<ul class="nav-center">
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html" class="active">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy Settings</a></li>
 		</ul>
-		<ul class="nav-right">
-			<li><a href="login.html" class="nav-btn">Login</a></li>
+		<ul class="nav-right" id="nav-auth-links">
+			<li><a href="../index.html" class="nav-btn">Login</a></li>
 			<li><a href="sign_up.html" class="nav-btn nav-btn-primary">Sign Up</a></li>
 		</ul>
 	</header>
@@ -60,7 +61,7 @@
 			<div class="box feature-box">
 				<h3>Our Vision</h3>
 				<p style="font-size: 13px; line-height: 1.6;">
-					To prove that clean front-end web applications can deliver realistic user experiences using only HTML, CSS Flexbox, and Vanilla JavaScript with no external backend or database.
+					To prove that clean web applications can deliver realistic social experiences using HTML, CSS Flexbox, Vanilla JavaScript (Axios), and a local FastAPI + SQLite backend with JWT authentication and zero third-party tracking.
 				</p>
 			</div>
 		</div>
@@ -71,7 +72,7 @@
 			<h3>Four Core Pillars</h3>
 			<ol style="padding-left: 20px; font-size: 13px; line-height: 1.8; margin-top: 8px;">
 				<li><strong>Human Thinking:</strong> Encouraging original human ideas rather than AI-generated content.</li>
-				<li><strong>Client Isolation:</strong> All data stays stored inside the user's browser.</li>
+				<li><strong>Local Data Ownership:</strong> All posts and accounts stay in our local SQLite database without third-party cloud tracking.</li>
 				<li><strong>Code Simplicity:</strong> Clean, valid code that can be opened and edited in Windows Notepad.</li>
 				<li><strong>Free Expression:</strong> Connect with peers without algorithmic manipulation.</li>
 			</ol>
@@ -85,11 +86,11 @@
 			InstaFace Prototype &bull; Rogelio Q. Mandamian III (BSDS-3A, USTP)
 		</div>
 		<ul>
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy</a></li>
-			<li><a href="login.html">Login</a></li>
+			<li><a href="../index.html">Login</a></li>
 			<li><a href="sign_up.html">Sign Up</a></li>
 		</ul>
 	</footer>

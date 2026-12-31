@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>InstaFace - Profile</title>
 	<link rel="stylesheet" href="../src/css/profile.css">
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 	<script src="../src/js/main.js" defer></script>
 </head>
 
@@ -13,19 +14,19 @@
 	<!-- Header -->
 	<header>
 		<div class="nav-brand">
-			<a href="../index.html">
+			<a href="feed.html">
 				<img src="../assets/img/InstaFace_logo.png" alt="InstaFace Logo">
 				<span>InstaFace</span>
 			</a>
 		</div>
 		<ul class="nav-center">
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html" class="active">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy Settings</a></li>
 		</ul>
-		<ul class="nav-right">
-			<li><a href="login.html" class="nav-btn">Login</a></li>
+		<ul class="nav-right" id="nav-auth-links">
+			<li><a href="../index.html" class="nav-btn">Login</a></li>
 			<li><a href="sign_up.html" class="nav-btn nav-btn-primary">Sign Up</a></li>
 		</ul>
 	</header>
@@ -38,14 +39,14 @@
 				<div class="avatar-placeholder">
 					<img src="../assets/img/pfp_kuno.jpg" alt="Rogelio Q. Mandamian III">
 				</div>
-				<h3>Rogelio Q. Mandamian III</h3>
-				<p style="color: #8e8e8e; font-size: 13px;">@troge_dev</p>
+				<h3 id="profile-name">Rogelio Q. Mandamian III</h3>
+				<p id="profile-handle" style="color: #8e8e8e; font-size: 13px;">@troge_dev</p>
 				<span class="badge">BSDS-3A &bull; USTP</span>
 				<p style="font-size: 13px; margin: 10px 0; line-height: 1.5;">
 					BSDS-3A student at USTP. “I think, therefore I am.” Privacy-focused web development and data sovereignty.
 				</p>
-				<button class="btn-block" style="margin-top: 8px;" onclick="alert('Profile data is stored in your local browser sandbox.')">
-					Edit Profile
+				<button class="btn-block" style="margin-top: 8px;" onclick="logoutUser()">
+					Logout
 				</button>
 			</div>
 
@@ -53,7 +54,7 @@
 				<h4>User Statistics</h4>
 				<div class="stat-row">
 					<span>Total Posts:</span>
-					<strong>14</strong>
+					<strong id="profile-post-count">0</strong>
 				</div>
 				<div class="stat-row">
 					<span>Followers:</span>
@@ -77,7 +78,7 @@
 				<div class="info-list">
 					<div class="info-item">
 						<span>Full Name:</span>
-						<span>Rogelio Q. Mandamian III</span>
+						<span id="detail-fullname">Rogelio Q. Mandamian III</span>
 					</div>
 					<div class="info-item">
 						<span>Program:</span>
@@ -89,11 +90,15 @@
 					</div>
 					<div class="info-item">
 						<span>Email:</span>
-						<span>mandamian.rogelio@ustp.edu.ph</span>
+						<span id="detail-email">mandamian.rogelio@ustp.edu.ph</span>
 					</div>
 					<div class="info-item">
 						<span>Username:</span>
-						<span>troge_dev</span>
+						<span id="detail-username">troge_dev</span>
+					</div>
+					<div class="info-item">
+						<span>Privacy Tier:</span>
+						<span id="detail-privacy">standard</span>
 					</div>
 					<div class="info-item">
 						<span>Location:</span>
@@ -110,7 +115,7 @@
 			</div>
 
 			<!-- Profile posts list -->
-			<div class="posts-container">
+			<div class="posts-container" id="profile-posts-container">
 				<div class="box">
 					<div class="box-header">
 						<div class="avatar-small">
@@ -163,11 +168,11 @@
 			InstaFace Prototype &bull; Rogelio Q. Mandamian III (BSDS-3A, USTP)
 		</div>
 		<ul>
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy</a></li>
-			<li><a href="login.html">Login</a></li>
+			<li><a href="../index.html">Login</a></li>
 			<li><a href="sign_up.html">Sign Up</a></li>
 		</ul>
 	</footer>

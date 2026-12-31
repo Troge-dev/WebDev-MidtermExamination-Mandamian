@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>InstaFace - Privacy Settings</title>
 	<link rel="stylesheet" href="../src/css/privacy_settings.css">
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 	<script src="../src/js/main.js" defer></script>
 </head>
 
@@ -13,19 +14,19 @@
 	<!-- Header -->
 	<header>
 		<div class="nav-brand">
-			<a href="../index.html">
+			<a href="feed.html">
 				<img src="../assets/img/InstaFace_logo.png" alt="InstaFace Logo">
 				<span>InstaFace</span>
 			</a>
 		</div>
 		<ul class="nav-center">
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html" class="active">Privacy Settings</a></li>
 		</ul>
-		<ul class="nav-right">
-			<li><a href="login.html" class="nav-btn">Login</a></li>
+		<ul class="nav-right" id="nav-auth-links">
+			<li><a href="../index.html" class="nav-btn">Login</a></li>
 			<li><a href="sign_up.html" class="nav-btn nav-btn-primary">Sign Up</a></li>
 		</ul>
 	</header>
@@ -47,7 +48,7 @@
 			<div class="box">
 				<h4>Privacy Summary</h4>
 				<p style="font-size: 13px; color: #555555; line-height: 1.5; margin-top: 6px;">
-					Your profile is protected by client-side browser sandbox storage. No personal data is sent to external servers.
+					Your profile is protected by our local SQLite database and JWT authentication. No personal data is sent to third-party servers.
 				</p>
 			</div>
 		</div>
@@ -109,7 +110,7 @@
 			<div class="box">
 				<h4>Data Management</h4>
 				<p style="font-size: 13px; color: #555555; margin: 6px 0 12px 0; line-height: 1.5;">
-					All thoughts and account information are stored in your browser's localStorage. You can download or purge this data anytime.
+					All thoughts and account information are stored in your local SQLite database. You can manage your privacy preferences or clear your session anytime.
 				</p>
 				<div class="btn-row" style="justify-content: flex-start;">
 					<button class="btn" onclick="alert('Data is safely kept in your browser localStorage.')">
@@ -129,11 +130,11 @@
 			InstaFace Prototype &bull; Rogelio Q. Mandamian III (BSDS-3A, USTP)
 		</div>
 		<ul>
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy</a></li>
-			<li><a href="login.html">Login</a></li>
+			<li><a href="../index.html">Login</a></li>
 			<li><a href="sign_up.html">Sign Up</a></li>
 		</ul>
 	</footer>

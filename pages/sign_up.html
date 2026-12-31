@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>InstaFace - Sign Up</title>
 	<link rel="stylesheet" href="../src/css/sign_up.css">
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 	<script src="../src/js/main.js" defer></script>
 </head>
 
@@ -13,19 +14,19 @@
 	<!-- Header -->
 	<header>
 		<div class="nav-brand">
-			<a href="../index.html">
+			<a href="feed.html">
 				<img src="../assets/img/InstaFace_logo.png" alt="InstaFace Logo">
 				<span>InstaFace</span>
 			</a>
 		</div>
 		<ul class="nav-center">
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy Settings</a></li>
 		</ul>
-		<ul class="nav-right">
-			<li><a href="login.html" class="nav-btn">Login</a></li>
+		<ul class="nav-right" id="nav-auth-links">
+			<li><a href="../index.html" class="nav-btn">Login</a></li>
 			<li><a href="sign_up.html" class="nav-btn nav-btn-primary">Sign Up</a></li>
 		</ul>
 	</header>
@@ -121,7 +122,7 @@
 
 			<div class="auth-footer">
 				<span>Already have an account?</span>
-				<a href="login.html">Log In</a>
+				<a href="../index.html">Log In</a>
 			</div>
 		</div>
 	</main>
@@ -132,11 +133,11 @@
 			InstaFace Prototype &bull; Rogelio Q. Mandamian III (BSDS-3A, USTP)
 		</div>
 		<ul>
-			<li><a href="../index.html">Feed</a></li>
+			<li><a href="feed.html">Feed</a></li>
 			<li><a href="profile.html">Profile</a></li>
 			<li><a href="about_us.html">About Us</a></li>
 			<li><a href="privacy_settings.html">Privacy</a></li>
-			<li><a href="login.html">Login</a></li>
+			<li><a href="../index.html">Login</a></li>
 			<li><a href="sign_up.html">Sign Up</a></li>
 		</ul>
 	</footer>
