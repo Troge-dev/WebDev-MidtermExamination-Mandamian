@@ -10,21 +10,21 @@ Inspired by René Descartes' "I think, therefore I am," InstaFace is built aroun
 
 A lightweight, privacy-focused social media application built with HTML, CSS, JavaScript (Axios), and a **FastAPI** + **SQLModel** (SQLite) backend with **JWT** authentication and authorization.
 
-## Features
+## 🔗 Features
 
-For authentication, passwords are hashed using SHA-256 (`hashlib`) before saving to the database, and when a user signs up or logs in, the backend issues a signed JWT token (`PyJWT`) with `slowapi` rate limiting para protected siya against spam requests. For authorization, the backend checks the `Authorization: Bearer` token on protected routes para ang owner ra gyud sa post ang maka-edit or maka-delete, and only the logged-in user can view or update their own profile and privacy settings.
+> For authentication, passwords are hashed using SHA-256 (`hashlib`) before saving to the database, and when a user signs up or logs in, the backend issues a signed JWT token (`PyJWT`) with `slowapi` rate limiting para protected siya against spam requests. For authorization, the backend checks the `Authorization: Bearer` token on protected routes para ang owner ra gyud sa post ang maka-edit or maka-delete, and only the logged-in user can view or update their own profile and privacy settings.
 
-The app also has a full CRUD feed powered by SQLite and SQLModel where users can create, view, filter by category, like, edit, and delete posts, plus save their own privacy preferences. `CORSMiddleware` is also enabled in FastAPI para the frontend pages can communicate properly with the backend using Axios without getting blocked by the browser.
+> The app also has a full CRUD feed powered by SQLite and SQLModel where users can create, view, filter by category, like, edit, and delete posts, plus save their own privacy preferences. `CORSMiddleware` is also enabled in FastAPI para the frontend pages can communicate properly with the backend using Axios without getting blocked by the browser.
 
-## What Changed and Why
+## 🔗 What Changed and Why
 
-Sa midterm prototype, static frontend ra gyud ni siya with hardcoded posts and plaintext `localStorage` login, maong mawala ra ang bag-ong posts when you refresh and only one account could be saved. Because of that, I added a SQLite database (`database.db`) with SQLModel tables (`User`, `Post`, and `PrivacySetting`) linked via `foreign_key` para persistent na tanan data and properly structured.
+> Sa midterm prototype, static frontend ra gyud ni siya with hardcoded posts and plaintext `localStorage` login, maong mawala ra ang bag-ong posts when you refresh and only one account could be saved. Because of that, I added a SQLite database (`database.db`) with SQLModel tables (`User`, `Post`, and `PrivacySetting`) linked via `foreign_key` para persistent na tanan data and properly structured.
 
-I also added a FastAPI backend under `app/` split using `APIRouter` (`auth.py`, `posts.py`, and `settings.py`) para mas limpyo and organized ang routes instead of putting everything in one file. This is also where SHA-256 password hashing, JWT verification, rate limiting, and owner authorization checks are handled.
+> I also added a FastAPI backend under `app/` split using `APIRouter` (`auth.py`, `posts.py`, and `settings.py`) para mas limpyo and organized ang routes instead of putting everything in one file. This is also where SHA-256 password hashing, JWT verification, rate limiting, and owner authorization checks are handled.
 
-On the frontend side, I connected the existing pages and `src/js/main.js` to the backend using Axios with Bearer JWT headers instead of the old `alert()` placeholders and plaintext `localStorage`. I also made `index.html` the Login landing page and moved the feed to `pages/feed.html`, then adjusted some of the old text that said there was no backend or database para consistent siya with the actual FastAPI and SQLite setup now.
+> On the frontend side, I connected the existing pages and `src/js/main.js` to the backend using Axios with Bearer JWT headers instead of the old `alert()` placeholders and plaintext `localStorage`. I also made `index.html` the Login landing page and moved the feed to `pages/feed.html`, then adjusted some of the old text that said there was no backend or database para consistent siya with the actual FastAPI and SQLite setup now.
 
-## Project Structure
+## 🔗 Project Structure
 
 ```text
 WebDev-MidtermExamination-Mandamian/
@@ -66,7 +66,7 @@ WebDev-MidtermExamination-Mandamian/
 └── README.md                    # Project documentation
 ```
 
-## API Endpoints
+## 🔗 API Endpoints
 
 | Router | Method | Endpoint | Auth | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
@@ -83,7 +83,7 @@ WebDev-MidtermExamination-Mandamian/
 | `settings` | `GET` | `/settings/` | JWT Required | Load logged-in user's saved privacy settings |
 | `settings` | `PUT` | `/settings/` | JWT Required | Update logged-in user's privacy settings |
 
-## How to Run Locally
+## 🔗 How to Run Locally
 
 1. Make sure FastAPI, Uvicorn, SQLModel, SlowAPI, and PyJWT are installed:
    ```bash
