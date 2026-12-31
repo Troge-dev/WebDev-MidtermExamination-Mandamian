@@ -6,37 +6,23 @@ Subject: Web Development
 
 Hello Sir Amiel! This is my individual continuation of InstaFace, my privacy-focused social media prototype from the Midterm exam.
 
-Inspired by René Descartes' "I think, therefore I am," InstaFace is built around keeping social media simple, human-first, and free from AI scraping or tracking cookies. Sa midterm version, static frontend ra ni siya nga walay backend ug walay database. Karon, gi-upgrade na nako siya into a working full-stack web app para tinuod na nga mo-persist ang accounts, posts, likes, ug privacy settings.
+Inspired by René Descartes' "I think, therefore I am," InstaFace is built around keeping social media simple, human-first, and free from AI scraping or tracking cookies. Sa midterm version, static frontend ra ni siya nga walay backend ug walay database. Karon, gi-upgrade na nako siya into a working full-stack web appfor everything to actually persist like the accounts, posts, likes, ug privacy settings.
 
 A lightweight, privacy-focused social media application built with HTML, CSS, JavaScript (Axios), and a **FastAPI** + **SQLModel** (SQLite) backend with **JWT** authentication and authorization.
 
 ## Features
 
-1. **Authentication (SHA-256 + JWT)**
-   - User signup and login with SHA-256 password hashing using `hashlib`, issuing signed JWT tokens via `PyJWT` (`HS256`) and rate limiting via `slowapi`.
+For authentication, passwords are hashed using SHA-256 (`hashlib`) before saving to the database, and when a user signs up or logs in, the backend issues a signed JWT token (`PyJWT`) with `slowapi` rate limiting para protected siya against spam requests. For authorization, the backend checks the `Authorization: Bearer` token on protected routes para ang owner ra gyud sa post ang maka-edit or maka-delete, and only the logged-in user can view or update their own profile and privacy settings.
 
-2. **Authorization (JWT Owner Checks)**
-   - Protected routes decode the `Authorization: Bearer <token>` header to identify the logged-in user; only the owner of a post can edit or delete it, and users can only view or update their own profile and privacy settings.
-
-3. **CRUD Feed and Privacy Controls**
-   - Create, read, filter by category, like, edit, and delete posts stored in a SQLite database, plus saved privacy settings per user.
-
-4. **CORS Enabled**
-   - Configured with `CORSMiddleware` so the frontend can safely communicate with the FastAPI backend using Axios.
+The app also has a full CRUD feed powered by SQLite and SQLModel where users can create, view, filter by category, like, edit, and delete posts, plus save their own privacy preferences. `CORSMiddleware` is also enabled in FastAPI para the frontend pages can communicate properly with the backend using Axios without getting blocked by the browser.
 
 ## What Changed and Why
 
-1. **Added SQLite Database with SQLModel (`app/database.py`, `app/models.py`)**
-   - Replaced hardcoded feed posts and plaintext `localStorage` credentials with real SQLite tables (`User`, `Post`, `PrivacySetting`) linked via `foreign_key`. Sa midterm prototype, mawala ra ang bag-ong posts inig refresh ug usa ra ka account ang ma-save, maong gibutangan na og database para persistent tanan data.
+Sa midterm prototype, static frontend ra gyud ni siya with hardcoded posts and plaintext `localStorage` login, maong mawala ra ang bag-ong posts when you refresh and only one account could be saved. Because of that, I added a SQLite database (`database.db`) with SQLModel tables (`User`, `Post`, and `PrivacySetting`) linked via `foreign_key` para persistent na tanan data and properly structured.
 
-2. **Added Modular FastAPI Backend with JWT (`app/main.py`, `app/routers/`)**
-   - Created a FastAPI server using `lifespan` and split the routes using `APIRouter` (`auth.py`, `posts.py`, `settings.py`). Mas limpyo ug organized ang backend kung naka-separate per feature ang routes, ug diri pud gi-enforce ang SHA-256 hashing, JWT verification, rate limiting, ug owner authorization checks.
+I also added a FastAPI backend under `app/` split using `APIRouter` (`auth.py`, `posts.py`, and `settings.py`) para mas limpyo and organized ang routes instead of putting everything in one file. This is also where SHA-256 password hashing, JWT verification, rate limiting, and owner authorization checks are handled.
 
-3. **Connected Existing Frontend Pages with Axios (`src/js/main.js`, `index.html`, `pages/`)**
-   - Replaced the old `alert()` placeholders and plaintext `localStorage` login with real Axios calls (`GET`, `POST`, `PUT`, `DELETE`) sending Bearer JWT headers to FastAPI, and set `index.html` as the Login landing page while moving the feed to `pages/feed.html`. Para tinuod na nga mo-work ang signup, login, logout, feed, category tabs, likes, edit/delete, profile page, ug privacy settings, ug walay password nga naka-store sa `localStorage`.
-
-4. **Updated Static Page Text (`pages/feed.html`, `pages/privacy_settings.html`, `pages/about_us.html`)**
-   - Adjusted the old text that said the app had no backend or database para match na siya sa actual local SQLite + JWT backend setup karon.
+On the frontend side, I connected the existing pages and `src/js/main.js` to the backend using Axios with Bearer JWT headers instead of the old `alert()` placeholders and plaintext `localStorage`. I also made `index.html` the Login landing page and moved the feed to `pages/feed.html`, then adjusted some of the old text that said there was no backend or database para consistent siya with the actual FastAPI and SQLite setup now.
 
 ## Project Structure
 
